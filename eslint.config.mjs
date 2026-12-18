@@ -30,6 +30,17 @@ export default tseslint.config(
     },
   },
   {
+    files: ['public/**/*.js'],
+    languageOptions: {
+      // La vista corre en el navegador: sin estas globals, no-undef la marcaría.
+      globals: {
+        confirm: 'readonly',
+        document: 'readonly',
+        fetch: 'readonly',
+      },
+    },
+  },
+  {
     files: ['tests/**/*.ts'],
     rules: {
       // Los tests pueden preparar dobles de prueba sin ruido.
