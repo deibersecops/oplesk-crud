@@ -7,7 +7,7 @@ description: Usar al crear o modificar endpoints en la carpeta /api.
 
 ## Estructura
 
-1. Un archivo por recurso (`api/usuarios.ts`), con dispatch por método HTTP.
+1. Un archivo por recurso (`api/users.ts`), con dispatch por método HTTP.
 2. Runtime **Node**, no Edge: la clave secreta de Supabase y el `flush` de Sentry lo requieren.
 3. El handler se construye con un repositorio inyectado (fábrica), para testearlo con un fake.
 4. La lógica y el acceso a datos viven en `lib/`. En `/api` solo validación de forma y traducción a HTTP.
