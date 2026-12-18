@@ -7,10 +7,19 @@ description: Usar al crear o modificar endpoints en la carpeta /api.
 
 ## Estructura
 
-1. Un archivo por recurso (`api/users.ts`), con dispatch por método HTTP.
+1. Un archivo por recurso (`api/users/index.ts`, `api/users/[id].ts`), con dispatch por método HTTP.
 2. Runtime **Node**, no Edge: la clave secreta de Supabase y el `flush` de Sentry lo requieren.
 3. El handler se construye con un repositorio inyectado (fábrica), para testearlo con un fake.
 4. La lógica y el acceso a datos viven en `lib/`. En `/api` solo validación de forma y traducción a HTTP.
+
+## Firma del handler (runtime Node)
+
+Verificado con `vercel dev` (CLI 69.5.0, `@vercel/node` 42):
+
+- Exporta una función por método HTTP (`export const GET = handler`). Solo esos exports se tratan como handlers web `Request -> Response`.
+- Un `export default` se invoca como `(req, res)`: la `Response` devuelta se descarta y la petición se queda colgada hasta el timeout.
+- Exporta también `PUT`, `PATCH`, `DELETE`, `HEAD` y `OPTIONS` apuntando al mismo dispatcher para que el 405 conserve la cabecera `Allow`.
+- El cuerpo llega crudo dentro del `Request`: el JSON inválido se detecta en el handler y devuelve 400.
 
 ## Orden obligatorio
 
