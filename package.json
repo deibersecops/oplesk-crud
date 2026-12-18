@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "test:unit": "vitest run tests/unit",
     "test:api": "vitest run tests/api",
-    "dev": "vercel dev"
+    "dev:vercel": "vercel dev"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
