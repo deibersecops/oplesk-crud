@@ -25,7 +25,7 @@ Ninguna toca la base de datos real ni hace red. Nada de `--passWithNoTests` ni `
 
 ## Tests guardianes
 
-- Falla si aparece `.delete()` o `DELETE FROM usuarios` en `api/` o `lib/`.
+- Falla si aparece `.delete()` o `DELETE FROM users` en `api/` o `lib/`.
 - Falla si la respuesta del 500 contiene la clave secreta o un correo en claro.
 
 ## CI

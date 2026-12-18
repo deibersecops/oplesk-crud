@@ -36,8 +36,8 @@ El repositorio arranca solo con documentación. Antes de la fase 2 deben existir
 ## Detalle de criterios
 
 ### Fase 2 — Datos
-- [ ] `usuarios` con `id`, `nombre`, `correo`, `rol`, `creado_en`, `actualizado_en`, `eliminado_en` (`timestamptz`).
-- [ ] Índice único parcial sobre `lower(correo)` con `WHERE eliminado_en IS NULL`.
+- [ ] `users` con `id`, `nombre`, `correo`, `pais`, `estatus` (`activo` / `no activo`), `creado_en`, `actualizado_en`, `eliminado_en` (`timestamptz`).
+- [ ] Índice único parcial sobre `correo` (guardado ya normalizado) con `WHERE eliminado_en IS NULL`.
 - [ ] `REVOKE DELETE` a `anon`, `authenticated` y `service_role`.
 - [ ] Trigger `BEFORE DELETE` que lanza excepción.
 - [ ] RLS activa, sin políticas para `anon`/`authenticated` (deny by default).
@@ -55,7 +55,7 @@ El repositorio arranca solo con documentación. Antes de la fase 2 deben existir
 
 ### Fase 7 — Revisión
 - [ ] Sin secretos en código, tests, logs ni commits.
-- [ ] Sin `DELETE` físico ni `.delete()` sobre `usuarios`.
+- [ ] Sin `DELETE` físico ni `.delete()` sobre `users`.
 - [ ] `.env` no versionado; solo `.env.example` con nombres.
 - [ ] Sin PII en Sentry ni en Langfuse.
 - [ ] Sin casos de endpoint sin test.
