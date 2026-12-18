@@ -1,4 +1,4 @@
-# Proyecto: CRUD de usuarios (Oplesk)
+# Proyecto: CRUD de usuarios (supabase init)
 
 Hack CRUD con IA. CRUD de usuarios con datos ficticios, sin framework de frontend,
 sobre Vercel Functions y Supabase.
@@ -25,9 +25,9 @@ Disponibles cuando exista el scaffolding (`package.json`):
 
 ### Datos y soft delete
 - Eliminar es **soft delete**: se escribe `eliminado_en`, nunca se borra la fila.
-- Prohibido `DELETE` y `.delete()` sobre `usuarios`, en tres capas:
-  1. Código: sin `.delete()` ni `DELETE FROM usuarios`.
-  2. Privilegios: `REVOKE DELETE ON usuarios` a `anon`, `authenticated` y `service_role`.
+- Prohibido `DELETE` y `.delete()` sobre `users`, en tres capas:
+  1. Código: sin `.delete()` ni `DELETE FROM users`.
+  2. Privilegios: `REVOKE DELETE ON users` a `anon`, `authenticated` y `service_role`.
   3. Base de datos: trigger `BEFORE DELETE` que lanza excepción.
 - Toda lectura filtra `eliminado_en is null`. Es obligatorio en el repositorio: `/api` usa la
   clave secreta y `service_role` salta RLS, así que RLS no sustituye este filtro.
