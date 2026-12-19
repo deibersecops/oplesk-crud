@@ -20,3 +20,12 @@ export declare function normalizarCampos(campos: {
 }): { nombre: string; correo: string; pais: string; estatus: Estatus }
 
 export declare function mensajeConfirmacion(nombre: string): string
+
+export declare function redactarCorreos(texto: string): string
+
+export declare function filtrarEvento(evento: {
+  message?: string
+  exception?: { values?: Array<{ value?: string }> }
+  breadcrumbs?: Array<{ message?: string; data?: Record<string, unknown> }>
+  extra?: Record<string, unknown>
+}): void

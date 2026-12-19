@@ -42,3 +42,39 @@ export function normalizarCampos(campos) {
 export function mensajeConfirmacion(nombre) {
   return `¿Eliminar a ${nombre}? Dejará de aparecer en el listado.`
 }
+
+const PATRON_CORREO = /[^\s@]+@[^\s@]+\.[^\s@]{2,}/g
+
+/** Mismo filtro que el servidor (`lib/http/redactar.ts`): correos a [EMAIL]. */
+export function redactarCorreos(texto) {
+  return texto.replace(PATRON_CORREO, '[EMAIL]')
+}
+
+function redactarValor(valor) {
+  if (typeof valor === 'string') return redactarCorreos(valor)
+  if (Array.isArray(valor)) return valor.map(redactarValor)
+  if (valor !== null && typeof valor === 'object') return redactarDatos(valor)
+  return valor
+}
+
+function redactarDatos(datos) {
+  const salida = {}
+  for (const [clave, valor] of Object.entries(datos)) salida[clave] = redactarValor(valor)
+  return salida
+}
+
+/** Limpia el evento del navegador antes de enviarlo a Sentry. */
+export function filtrarEvento(evento) {
+  if (evento.message) evento.message = redactarCorreos(evento.message)
+
+  for (const excepcion of evento.exception?.values ?? []) {
+    if (excepcion.value) excepcion.value = redactarCorreos(excepcion.value)
+  }
+
+  for (const breadcrumb of evento.breadcrumbs ?? []) {
+    if (breadcrumb.message) breadcrumb.message = redactarCorreos(breadcrumb.message)
+    if (breadcrumb.data) breadcrumb.data = redactarDatos(breadcrumb.data)
+  }
+
+  if (evento.extra) evento.extra = redactarDatos(evento.extra)
+}

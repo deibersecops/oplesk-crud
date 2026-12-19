@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest'
 import {
   claseEstatus,
   etiquetaEstatus,
+  filtrarEvento,
   mensajeConfirmacion,
   mensajeDeError,
   normalizarCampos,
+  redactarCorreos,
   urlUsuario,
 } from '../../public/logica'
 
@@ -84,5 +86,25 @@ describe('mensajeConfirmacion', () => {
     const texto = mensajeConfirmacion('Ana Torres')
     expect(texto).toContain('Ana Torres')
     expect(texto).toMatch(/dejará de aparecer/i)
+  })
+})
+
+describe('filtro de Sentry del navegador', () => {
+  const CORREO_FILTRO = ['ana', 'example.com'].join('@')
+
+  it('usa el mismo reemplazo por [EMAIL] que el servidor', () => {
+    expect(redactarCorreos(`fallo con ${CORREO_FILTRO}`)).toBe('fallo con [EMAIL]')
+  })
+
+  it('limpia el mensaje y la excepcion del evento', () => {
+    const evento = {
+      message: `fallo con ${CORREO_FILTRO}`,
+      exception: { values: [{ value: `otro ${CORREO_FILTRO}` }] },
+    }
+
+    filtrarEvento(evento)
+
+    expect(JSON.stringify(evento)).not.toContain(CORREO_FILTRO)
+    expect(JSON.stringify(evento)).toContain('[EMAIL]')
   })
 })

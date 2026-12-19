@@ -18,14 +18,14 @@ export function emptyResponse(status = 204): Response {
 
 /**
  * Traducción central de errores. Los `ApiError` salen con su código; cualquier otra cosa
- * es un 500 genérico y pasa por el punto único donde la fase 5 enchufará Sentry.
+ * es un 500 genérico y pasa por el punto único de Sentry, esperando el `flush`.
  */
-export function errorResponse(error: unknown): Response {
+export async function errorResponse(error: unknown): Promise<Response> {
   if (error instanceof ApiError) {
     return jsonResponse({ error: error.code }, error.status, error.headers)
   }
 
-  reportInternalError(error)
+  await reportInternalError(error)
   return jsonResponse({ error: 'error_interno' }, 500)
 }
 

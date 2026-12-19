@@ -16,6 +16,9 @@ const mensaje = document.querySelector('#mensaje')
 const tituloFormulario = document.querySelector('#formulario-titulo')
 const botonGuardar = document.querySelector('#boton-guardar')
 const botonCancelar = document.querySelector('#boton-cancelar')
+const botonErrorWeb = document.querySelector('#boton-error-web')
+const botonErrorCorreo = document.querySelector('#boton-error-correo')
+const mensajePruebas = document.querySelector('#mensaje-pruebas')
 
 let usuarios = []
 let idEnEdicion = null
@@ -220,6 +223,27 @@ botonCancelar.addEventListener('click', () => {
   salirDeEdicion()
   limpiarMensaje()
   control('nombre').focus()
+})
+
+function mostrarMensajePruebas(texto) {
+  mensajePruebas.textContent = texto
+}
+
+/*
+ * Errores controlados de la fase 5. Se lanzan sin capturar para que el SDK del
+ * navegador los reporte como no manejados; el `beforeSend` de sentry.js
+ * reemplaza cualquier correo por [EMAIL] antes de enviarlo.
+ */
+botonErrorWeb.addEventListener('click', () => {
+  mostrarMensajePruebas('Error web lanzado. Revisa la consola y el dashboard de Sentry.')
+  throw new Error('error_simulado_web_fase_5')
+})
+
+botonErrorCorreo.addEventListener('click', () => {
+  // Correo ficticio armado por partes para no parecer un dato real.
+  const correo = 'ana' + '@' + 'example' + '.com'
+  mostrarMensajePruebas('Error con correo lanzado. En Sentry debe aparecer [EMAIL].')
+  throw new Error(`error_simulado_con_correo ${correo}`)
 })
 
 void cargar()

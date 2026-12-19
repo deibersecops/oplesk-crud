@@ -55,3 +55,17 @@ describe('.env.example', () => {
     }
   })
 })
+
+describe('Sentry', () => {
+  it('no incluye un DSN en el código ni en la vista', () => {
+    const archivos = [
+      ...sources,
+      ...sourceFiles(join(root, 'public')),
+      join(root, 'public', 'index.html'),
+    ]
+    const offenders = archivos.filter((file) =>
+      /https:\/\/[0-9a-f]{32}@/i.test(readFileSync(file, 'utf8')),
+    )
+    expect(offenders).toEqual([])
+  })
+})
