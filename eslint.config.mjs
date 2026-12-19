@@ -37,6 +37,8 @@ export default tseslint.config(
         confirm: 'readonly',
         document: 'readonly',
         fetch: 'readonly',
+        URL: 'readonly',
+        window: 'readonly',
       },
     },
   },

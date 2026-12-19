@@ -78,8 +78,28 @@
           </table>
         </div>
       </section>
+
+      <section class="panel" aria-labelledby="pruebas-titulo">
+        <h2 id="pruebas-titulo">Pruebas de Sentry</h2>
+        <p class="ayuda">
+          Errores controlados de la fase 5. No modifican datos: sirven para comprobar que
+          Sentry recibe el fallo y que el correo se reemplaza por <code>[EMAIL]</code>.
+        </p>
+
+        <div class="acciones-formulario">
+          <button id="boton-error-web" type="button" class="boton-secundario">
+            Simular error web
+          </button>
+          <button id="boton-error-correo" type="button" class="boton-secundario">
+            Simular error con correo
+          </button>
+        </div>
+
+        <p id="mensaje-pruebas" role="status" aria-live="polite"></p>
+      </section>
     </main>
 
+    <script type="module" src="/sentry.js"></script>
     <script type="module" src="/app.js"></script>
   </body>
 </html>
