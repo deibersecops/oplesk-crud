@@ -1,0 +1,26 @@
+{
+  "name": "oplesk-crud-usuarios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CRUD de usuarios con Vercel Functions, Supabase y tests sin base de datos real",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test:unit": "vitest run tests/unit",
+    "test:api": "vitest run tests/api",
+    "dev:vercel": "vercel dev"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@sentry/node": "^11.28.0"
+  }
+}

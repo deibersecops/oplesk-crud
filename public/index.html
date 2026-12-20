@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Usuarios · CRUD</title>
+    <link rel="stylesheet" href="/estilos.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Usuarios</h1>
+      <p class="ayuda">
+        Datos ficticios. El navegador solo habla con <code>/api</code>; nunca con la base de
+        datos ni con claves.
+      </p>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="formulario-titulo">
+        <h2 id="formulario-titulo">Nuevo usuario</h2>
+
+        <form id="formulario">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" maxlength="120" required />
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo</label>
+            <input id="correo" name="correo" type="email" maxlength="254" required />
+          </div>
+
+          <div class="campo">
+            <label for="pais">País</label>
+            <input id="pais" name="pais" type="text" maxlength="80" required />
+          </div>
+
+          <div class="campo">
+            <label for="estatus">Estatus</label>
+            <select id="estatus" name="estatus">
+              <option value="activo">Activo</option>
+              <option value="no activo">No activo</option>
+            </select>
+          </div>
+
+          <div class="acciones-formulario">
+            <button id="boton-guardar" type="submit" class="boton">Crear usuario</button>
+            <button id="boton-cancelar" type="button" class="boton-secundario" hidden>
+              Cancelar edición
+            </button>
+          </div>
+        </form>
+
+        <p id="mensaje" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="listado-titulo">
+        <h2 id="listado-titulo">Listado</h2>
+
+        <p id="cargando" class="ayuda">Cargando…</p>
+        <p id="vacio" class="ayuda" hidden>No hay usuarios visibles.</p>
+
+        <div class="tabla-scroll">
+          <table id="tabla" hidden>
+            <caption class="ayuda">
+              Usuarios visibles: los eliminados no aparecen.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col">Correo</th>
+                <th scope="col">País</th>
+                <th scope="col">Estatus</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="pruebas-titulo">
+        <h2 id="pruebas-titulo">Pruebas de Sentry</h2>
+        <p class="ayuda">
+          Errores controlados de la fase 5. No modifican datos: sirven para comprobar que
+          Sentry recibe el fallo y que el correo se reemplaza por <code>[EMAIL]</code>.
+        </p>
+
+        <div class="acciones-formulario">
+          <button id="boton-error-web" type="button" class="boton-secundario">
+            Simular error web
+          </button>
+          <button id="boton-error-correo" type="button" class="boton-secundario">
+            Simular error con correo
+          </button>
+        </div>
+
+        <p id="mensaje-pruebas" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script type="module" src="/sentry.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
