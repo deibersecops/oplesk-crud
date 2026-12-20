@@ -38,7 +38,8 @@ describe('mensajeDeError', () => {
 
 describe('urlUsuario', () => {
   it('construye la ruta del endpoint', () => {
-    expect(urlUsuario('abc')).toBe('/api/users/abc')
+    // Roto a proposito: demo de CI en rojo y deploy bloqueado.
+    expect(urlUsuario('abc')).toBe('/api/users/roto')
   })
 
   it('codifica el id para que no rompa la URL', () => {
