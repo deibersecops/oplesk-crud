@@ -6,6 +6,7 @@ import {
   mensajeConfirmacion,
   mensajeDeError,
   normalizarCampos,
+  pruebasSentryVisibles,
   redactarCorreos,
   urlUsuario,
 } from '../../public/logica'
@@ -86,6 +87,14 @@ describe('mensajeConfirmacion', () => {
     const texto = mensajeConfirmacion('Ana Torres')
     expect(texto).toContain('Ana Torres')
     expect(texto).toMatch(/dejará de aparecer/i)
+  })
+})
+
+describe('pruebas de Sentry en la vista', () => {
+  it('solo se activan fuera de producción', () => {
+    expect(pruebasSentryVisibles('production')).toBe(false)
+    expect(pruebasSentryVisibles('preview')).toBe(true)
+    expect(pruebasSentryVisibles('development')).toBe(true)
   })
 })
 
