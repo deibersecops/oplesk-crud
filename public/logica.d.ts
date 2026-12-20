@@ -21,6 +21,8 @@ export declare function normalizarCampos(campos: {
 
 export declare function mensajeConfirmacion(nombre: string): string
 
+export declare function pruebasSentryVisibles(entorno: string): boolean
+
 export declare function redactarCorreos(texto: string): string
 
 export declare function filtrarEvento(evento: {

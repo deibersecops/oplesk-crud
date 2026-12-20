@@ -4,6 +4,7 @@ import {
   mensajeConfirmacion,
   mensajeDeError,
   normalizarCampos,
+  pruebasSentryVisibles,
   urlUsuario,
 } from './logica.js'
 
@@ -19,6 +20,7 @@ const botonCancelar = document.querySelector('#boton-cancelar')
 const botonErrorWeb = document.querySelector('#boton-error-web')
 const botonErrorCorreo = document.querySelector('#boton-error-correo')
 const mensajePruebas = document.querySelector('#mensaje-pruebas')
+const panelPruebas = document.querySelector('#pruebas-sentry')
 
 let usuarios = []
 let idEnEdicion = null
@@ -229,6 +231,22 @@ function mostrarMensajePruebas(texto) {
   mensajePruebas.textContent = texto
 }
 
+/**
+ * La tarjeta de pruebas solo se muestra fuera de producción. El entorno se pide
+ * a /api/sentry-config (misma fuente que Sentry); si no se puede leer, sigue oculta.
+ */
+async function configurarPruebasSentry() {
+  try {
+    const respuesta = await fetch('/api/sentry-config', { cache: 'no-store' })
+    if (!respuesta.ok) return
+
+    const config = await respuesta.json()
+    if (pruebasSentryVisibles(config.environment)) panelPruebas.hidden = false
+  } catch {
+    // Sin configuración no se habilitan los errores controlados.
+  }
+}
+
 /*
  * Errores controlados de la fase 5. Se lanzan sin capturar para que el SDK del
  * navegador los reporte como no manejados; el `beforeSend` de sentry.js
@@ -247,3 +265,4 @@ botonErrorCorreo.addEventListener('click', () => {
 })
 
 void cargar()
+void configurarPruebasSentry()

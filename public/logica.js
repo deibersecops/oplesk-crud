@@ -43,6 +43,11 @@ export function mensajeConfirmacion(nombre) {
   return `¿Eliminar a ${nombre}? Dejará de aparecer en el listado.`
 }
 
+/** La tarjeta de pruebas de Sentry solo se activa fuera de producción. */
+export function pruebasSentryVisibles(entorno) {
+  return entorno !== 'production'
+}
+
 const PATRON_CORREO = /[^\s@]+@[^\s@]+\.[^\s@]{2,}/g
 
 /** Mismo filtro que el servidor (`lib/http/redactar.ts`): correos a [EMAIL]. */
