@@ -53,6 +53,8 @@ Disponibles cuando exista el scaffolding (`package.json`):
 - Deploy solo desde `main` y solo si lint, tests unitarios y tests de endpoints pasan.
 - Dependencias aprobadas: typescript, eslint, vitest, @supabase/supabase-js, zod, @sentry/node,
   langfuse. Cualquier otra se pregunta antes.
+- Dependencias de desarrollo aprobadas (fase 7): `@eslint/js`, `typescript-eslint` y `@types/node`,
+  necesarias para el flat config de ESLint y los tipos de Node.
 - No desactives ni borres tests para que pase el CI.
 - Antes de dar una tarea por terminada, ejecuta lint y tests y muestra el resultado.
 - Al abrir sesión, `mem_context` en Engram. Cada decisión, `mem_save`. Al cerrar, `mem_session_summary`.

@@ -1,6 +1,6 @@
 {
   "name": "oplesk-crud-usuarios",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "CRUD de usuarios con Vercel Functions, Supabase y tests sin base de datos real",
   "engines": {
@@ -21,6 +21,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@sentry/node": "^11.28.0"
+    "@sentry/node": "^11.28.0",
+    "zod": "^4.6.7"
   }
 }
