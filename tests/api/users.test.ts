@@ -181,6 +181,13 @@ describe('GET /api/users/:id', () => {
     expect(response.status).toBe(404)
   })
 
+  it('responde 400 si el id de la URL no es un UUID', async () => {
+    const response = await pedirElemento('no-es-un-uuid')
+
+    expect(response.status).toBe(400)
+    expect(await response.json()).toEqual({ error: 'solicitud_invalida' })
+  })
+
   it('responde 405 con Allow si el método no está soportado', async () => {
     const response = await pedirElemento(VISIBLE_ID, 'POST')
 
@@ -247,6 +254,15 @@ describe('PATCH /api/users/:id', () => {
 
     expect(response.status).toBe(200)
   })
+
+  it('responde 404 si la fila desaparece entre la lectura y la escritura', async () => {
+    repo.update = async () => null
+
+    const response = await pedirElemento(VISIBLE_ID, 'PATCH', { nombre: 'Ana Tarde' })
+
+    expect(response.status).toBe(404)
+    expect(await response.json()).toEqual({ error: 'no_encontrado' })
+  })
 })
 
 describe('DELETE /api/users/:id', () => {
@@ -289,6 +305,19 @@ describe('errores internos', () => {
     }
 
     const response = await pedirElemento(VISIBLE_ID)
+    const texto = await response.text()
+
+    expect(response.status).toBe(500)
+    expect(JSON.parse(texto)).toEqual({ error: 'error_interno' })
+    expect(texto).not.toContain('detalle sensible')
+  })
+
+  it('responde 500 en el listado sin filtrar detalles internos', async () => {
+    repo.listVisible = async () => {
+      throw new Error('fallo interno con detalle sensible')
+    }
+
+    const response = await pedirColeccion()
     const texto = await response.text()
 
     expect(response.status).toBe(500)

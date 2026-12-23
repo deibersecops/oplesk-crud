@@ -56,7 +56,7 @@ jobs:
         run: npm ci
 
       - name: Instalar Vercel CLI
-        run: npm install --global vercel
+        run: npm install --global vercel@69.5.0
 
       - name: Enlazar el proyecto
         run: vercel pull --yes --environment=production

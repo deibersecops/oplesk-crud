@@ -25,7 +25,8 @@ export const opcionesSentry: NodeOptions = {
   release: pkg.version,
   // Sentry v11 sustituyó `sendDefaultPii` por `dataCollection`: sin usuario, sin
   // cookies, sin cabeceras, sin cuerpos de petición, sin query params y sin
-  // variables locales en las trazas.
+  // variables locales en las trazas. `sendDefaultPii` ya no existe en `NodeOptions`,
+  // así que no se declara: `dataCollection` es su equivalente y deja lo mismo en off.
   dataCollection: {
     userInfo: false,
     cookies: false,
