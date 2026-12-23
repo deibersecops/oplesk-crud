@@ -48,6 +48,7 @@ Principios de diseño:
 |---|---|---|
 | Frontend | HTML, CSS y JavaScript vanilla (estáticos en Vercel) | Vista del CRUD, sin dependencias ni CDNs |
 | Backend | TypeScript en Vercel Functions (runtime Node) | API serverless en `/api` |
+| Validación | zod (esquemas en `lib/users`) | Validación en servidor de forma y formato de cada campo |
 | Base de datos | Supabase (Postgres) con Row Level Security | Persistencia con soft delete y permisos mínimos |
 | CI/CD | GitHub Actions + Vercel CLI | Tests gateados y deploy solo desde `main` |
 | Calidad | ESLint + Vitest | Linter, tests unitarios y de endpoints |
