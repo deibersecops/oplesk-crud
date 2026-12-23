@@ -1,49 +1,56 @@
+import { z } from 'zod'
 import { badRequest, conflict, notFound } from '../http/errors'
-import {
-  ESTATUS,
-  type Estatus,
-  type NewUser,
-  type User,
-  type UserPatch,
-  type UserRepository,
-} from './types'
-
-const PATRON_CORREO = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/
-const PATRON_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+import { ESTATUS, type NewUser, type User, type UserPatch, type UserRepository } from './types'
 
 const MAX_NOMBRE = 120
 const MAX_PAIS = 80
 const MAX_CORREO = 254
 
-function cuerpoObjeto(body: unknown): Record<string, unknown> {
-  if (typeof body !== 'object' || body === null || Array.isArray(body)) throw badRequest()
-  return body as Record<string, unknown>
-}
+const PATRON_CORREO = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/
+const PATRON_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
-function textoObligatorio(valor: unknown, maximo: number): string {
-  if (typeof valor !== 'string') throw badRequest()
-  const limpio = valor.trim()
-  if (limpio.length === 0 || limpio.length > maximo) throw badRequest()
-  return limpio
-}
+/**
+ * Validación en servidor con zod (AGENTS.md): la forma y el formato se comprueban aquí,
+ * antes de tocar el repositorio. El cliente no es de fiar y ningún dato llega sin validar.
+ */
+const esquemaNombre = z.string().trim().min(1).max(MAX_NOMBRE)
+const esquemaPais = z.string().trim().min(1).max(MAX_PAIS)
+const esquemaCorreo = z
+  .string()
+  .trim()
+  .max(MAX_CORREO)
+  .regex(PATRON_CORREO)
+  // `correo` se guarda normalizado; el índice único parcial es sensible a mayúsculas.
+  .transform((valor) => valor.toLowerCase())
+const esquemaEstatus = z.enum(ESTATUS)
+const esquemaId = z.string().regex(PATRON_UUID)
 
-function correoValido(valor: unknown): string {
-  if (typeof valor !== 'string') throw badRequest()
-  const limpio = valor.trim().toLowerCase()
-  if (limpio.length > MAX_CORREO || !PATRON_CORREO.test(limpio)) throw badRequest()
-  return limpio
-}
+const esquemaCreacion = z.object({
+  nombre: esquemaNombre,
+  correo: esquemaCorreo,
+  pais: esquemaPais,
+  estatus: esquemaEstatus.optional(),
+})
 
-function estatusValido(valor: unknown): Estatus {
-  if (typeof valor !== 'string' || !(ESTATUS as readonly string[]).includes(valor)) {
-    throw badRequest()
-  }
-  return valor as Estatus
+const esquemaActualizacion = z.object({
+  nombre: esquemaNombre.optional(),
+  correo: esquemaCorreo.optional(),
+  pais: esquemaPais.optional(),
+  estatus: esquemaEstatus.optional(),
+})
+
+/**
+ * Traduce cualquier fallo de zod al 400 de la API: al cliente nunca le llegan los
+ * detalles del esquema ni los valores recibidos.
+ */
+function validar<T>(esquema: z.ZodType<T>, valor: unknown): T {
+  const resultado = esquema.safeParse(valor)
+  if (!resultado.success) throw badRequest()
+  return resultado.data
 }
 
 function idValido(valor: string): string {
-  if (!PATRON_UUID.test(valor)) throw badRequest()
-  return valor
+  return validar(esquemaId, valor)
 }
 
 export type UserService = {
@@ -71,12 +78,12 @@ export function createUserService(repositorio: UserRepository): UserService {
     },
 
     async crear(body) {
-      const datos = cuerpoObjeto(body)
+      const datos = validar(esquemaCreacion, body)
       const nuevo: NewUser = {
-        nombre: textoObligatorio(datos.nombre, MAX_NOMBRE),
-        correo: correoValido(datos.correo),
-        pais: textoObligatorio(datos.pais, MAX_PAIS),
-        estatus: datos.estatus === undefined ? 'activo' : estatusValido(datos.estatus),
+        nombre: datos.nombre,
+        correo: datos.correo,
+        pais: datos.pais,
+        estatus: datos.estatus ?? 'activo',
       }
 
       // La búsqueda NO filtra eliminado_en: un correo de un usuario oculto también es conflicto.
@@ -91,12 +98,12 @@ export function createUserService(repositorio: UserRepository): UserService {
       const actual = await repositorio.findVisibleById(identificador)
       if (!actual) throw notFound()
 
-      const datos = cuerpoObjeto(body)
+      const datos = validar(esquemaActualizacion, body)
       const patch: UserPatch = {}
-      if ('nombre' in datos) patch.nombre = textoObligatorio(datos.nombre, MAX_NOMBRE)
-      if ('correo' in datos) patch.correo = correoValido(datos.correo)
-      if ('pais' in datos) patch.pais = textoObligatorio(datos.pais, MAX_PAIS)
-      if ('estatus' in datos) patch.estatus = estatusValido(datos.estatus)
+      if (datos.nombre !== undefined) patch.nombre = datos.nombre
+      if (datos.correo !== undefined) patch.correo = datos.correo
+      if (datos.pais !== undefined) patch.pais = datos.pais
+      if (datos.estatus !== undefined) patch.estatus = datos.estatus
 
       if (Object.keys(patch).length === 0) throw badRequest()
 

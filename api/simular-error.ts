@@ -12,7 +12,7 @@ function esProduccion(): boolean {
   return process.env.VERCEL_ENV === 'production'
 }
 
-async function simularError(): Promise<Response> {
+async function simularError(_request?: Request): Promise<Response> {
   if (esProduccion()) return errorResponse(notFound())
 
   try {

@@ -4,3 +4,5 @@ coverage/
 .vercel/
 .env
 .env.*
+# La plantilla de nombres sí se versiona (sin valores).
+!.env.example
